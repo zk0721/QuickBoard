@@ -1,4 +1,5 @@
 # QuickBoard
+<img width="1920" height="1079" alt="chrome_bNRIEWfSNm" src="https://github.com/user-attachments/assets/3507d505-ace6-4b8d-9b67-204e0c545521" />
 
 > A lightweight, transparent on-screen annotation board for Windows.
 > 一款輕量、透明的 Windows 螢幕標註畫板。
@@ -13,7 +14,6 @@
 
 QuickBoard is a transparent, frameless, always-on-top drawing surface that sits above your desktop so you can annotate anything on screen — a slide, a web page, a PDF, a video call — without switching windows. The toolbar lives in its own independent floating window, so it can be dragged outside the board and never shrinks when the board is small. The app starts silently in the system tray and is summoned with a click or a global shortcut.
 
-<img width="1920" height="932" alt="image" src="https://github.com/user-attachments/assets/a211bf27-eed2-4309-9370-12e74c72f056" style="zoom:100%;" />
 
 
 ### Highlights
@@ -142,8 +142,6 @@ MIT
 
 QuickBoard 是一塊透明、無邊框、永遠置頂的繪圖畫布，可直接覆蓋在桌面任何內容上標註 —— 簡報、網頁、PDF、視訊會議都不必切換視窗。工具列是獨立懸浮視窗，可拖曳到畫板範圍之外，也不會因為畫板變小而縮小。程式啟動後只駐留系統托盤，透過托盤或全域快捷鍵召喚。
 
-<img width="1920" height="932" alt="image" src="https://github.com/user-attachments/assets/4a414ef6-8c89-438c-9fcc-cd7060ad8710" style="zoom100%;" />
-
 
 ### 特色
 
@@ -265,3 +263,5 @@ npm run dist       # 建置 + NSIS 安裝包 + 複製安裝包／產生卸載包
 
 MIT
 
+###Image Reference
+https://unsplash.com/photos/click-pen-on-white-notebook-sDqT3iD6vSc
