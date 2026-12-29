@@ -1,0 +1,81 @@
+{
+  "name": "quickboard",
+  "productName": "QuickBoard",
+  "version": "1.0.0",
+  "description": "A lightweight transparent annotation board for Windows",
+  "main": "dist-electron/main/index.js",
+  "author": "QuickBoard",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n \"tsc,vite,electron\" -c \"cyan,magenta,green\" \"npm:dev:tsc\" \"npm:dev:vite\" \"npm:dev:electron\"",
+    "dev:tsc": "tsc -p tsconfig.node.json --watch --preserveWatchOutput",
+    "dev:vite": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "dev:electron": "wait-on tcp:127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "build": "npm run typecheck && tsc -p tsconfig.node.json && vite build",
+    "dist": "npm run build && electron-builder --win nsis --x64",
+    "postdist": "node scripts/copy-installer.js && node scripts/make-uninstaller.js",
+    "package": "npm run dist"
+  },
+  "dependencies": {
+    "electron-store": "8.2.0",
+    "jspdf": "^2.5.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^30.5.1",
+    "electron-builder": "^24.13.3",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.quickboard.app",
+    "productName": "QuickBoard",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "dist-electron/main/index.js"
+    },
+    "nsis": {
+      "include": "build/installer.nsh",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "QuickBoard"
+    },
+    "extraResources": [
+      {
+        "from": "build/tray.png",
+        "to": "assets/tray.png"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "QuickBoard-${version}-${arch}.${ext}"
+    }
+  }
+}

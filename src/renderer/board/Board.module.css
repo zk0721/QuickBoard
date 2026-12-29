@@ -1,0 +1,124 @@
+.root {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.frame {
+  position: absolute;
+  inset: 8px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  /* Thin dark border + restrained shadow; no visible frame, no glow, no gradient. */
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.captureOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.captureImage {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.captureHint {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 40;
+  padding: 6px 12px;
+  background: rgba(31, 36, 48, 0.88);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.zoomBar {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px 6px 5px 12px;
+  background: var(--bg-capsule);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-menu);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.zoomValue {
+  min-width: 38px;
+  text-align: right;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.zoomReset {
+  padding: 3px 9px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--accent-hover);
+  font-size: 11px;
+}
+
+.zoomReset:hover {
+  background: var(--accent-soft);
+}
+
+.textEditor {
+  position: absolute;
+  z-index: 45;
+  min-width: 120px;
+  min-height: 34px;
+  padding: 4px 6px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--text-primary);
+  font-family: inherit;
+  line-height: 1.35;
+  resize: both;
+  outline: none;
+  box-shadow: var(--shadow-menu);
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 7px 14px;
+  background: rgba(31, 36, 48, 0.9);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  pointer-events: none;
+}

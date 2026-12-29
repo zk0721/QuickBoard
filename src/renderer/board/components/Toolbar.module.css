@@ -1,0 +1,266 @@
+/* The toolbar is rendered in its own transparent always-on-top window with a
+   fixed size — board dimensions never affect it. */
+.toolbar {
+  position: absolute;
+  left: 0;
+  width: max-content;
+  height: 58px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--bg-capsule);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-menu);
+  color: var(--text-primary);
+  user-select: none;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.dropUp {
+  bottom: 0;
+}
+
+.dropDown {
+  top: 0;
+}
+
+.grip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 30px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  cursor: grab;
+  border-radius: var(--radius-sm);
+}
+
+.grip:active {
+  cursor: grabbing;
+  background: var(--bg-hover);
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  flex-shrink: 0;
+  margin: 0 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  transition: background 0.12s ease, color 0.12s ease;
+  flex-shrink: 0;
+}
+
+.button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.buttonActive {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.colorDot {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Flyouts (shape / params / more / picker)                                   */
+/* -------------------------------------------------------------------------- */
+
+.flyout {
+  position: absolute;
+  left: 50%;
+  z-index: 60;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 64px);
+  overflow: auto;
+  padding: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  white-space: normal;
+}
+
+.flyoutUp {
+  bottom: calc(100% + 10px);
+}
+
+.flyoutDown {
+  top: calc(100% + 10px);
+}
+
+.shapeFlyout {
+  width: 236px;
+}
+
+.paramsFlyout {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.moreFlyout {
+  width: 208px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.flyoutTitle {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.flyoutRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.flyoutHint {
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  white-space: normal;
+}
+
+.paramRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+}
+
+.paramLabel {
+  width: 58px;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.slider {
+  flex: 1;
+  min-width: 52px;
+  height: 3px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.number {
+  width: 46px;
+  padding: 3px 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  text-align: right;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.segment {
+  padding: 3px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.segmentActive {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-subtle);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 8px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-align: left;
+}
+
+.menuItem:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.kbd {
+  margin-left: auto;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.menuDivider {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--border);
+}
