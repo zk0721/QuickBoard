@@ -263,5 +263,5 @@ npm run dist       # 建置 + NSIS 安裝包 + 複製安裝包／產生卸載包
 
 MIT
 
-###Image Reference
+### Image Reference
 https://unsplash.com/photos/click-pen-on-white-notebook-sDqT3iD6vSc
